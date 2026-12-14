@@ -6,20 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Deep Patel | Business Insights Analyst | Banking Analytics, Data Science, SQL, Tableau, Power BI and Automation">
+          content="Deep Patel | Business Insights Analyst | Banking Analytics, Data Science, Business Intelligence, SQL, Tableau, Python and Automation">
 
-    <title>Deep Patel | Professional Portfolio</title>
+    <title>Deep Patel | Analytics & Data Science Portfolio</title>
 
     <style>
+
+        /* ================================
+           GLOBAL DESIGN
+        ================================= */
+
         :root {
-            --bg: #081522;
-            --surface: #102235;
-            --surface2: #152b40;
-            --text: #f2f6fa;
-            --muted: #afc1ce;
-            --line: #294257;
-            --accent: #b8d8bd;
-            --gold: #dfc391;
+            --bg: #081523;
+            --panel: #102538;
+            --panel2: #173147;
+            --text: #f2f7f8;
+            --muted: #b2c4cf;
+            --line: #2b485b;
+            --accent: #a9dfc9;
+            --gold: #edcf96;
         }
 
         * {
@@ -39,14 +44,14 @@
         }
 
         body.light {
-            --bg: #f6f7f4;
-            --surface: #ffffff;
-            --surface2: #edf3ef;
-            --text: #132b3c;
-            --muted: #465f70;
-            --line: #d4e0dc;
-            --accent: #256e58;
-            --gold: #936a27;
+            --bg: #f4f7f5;
+            --panel: #ffffff;
+            --panel2: #eaf2ed;
+            --text: #102d3a;
+            --muted: #49616d;
+            --line: #d4e1dd;
+            --accent: #17694c;
+            --gold: #956522;
         }
 
         a {
@@ -56,6 +61,7 @@
 
         button {
             font: inherit;
+            cursor: pointer;
         }
 
         a:focus-visible,
@@ -66,11 +72,50 @@
         }
 
         .container {
-            width: min(1120px, calc(100% - 40px));
+            max-width: 1180px;
             margin: auto;
+            padding: 0 22px;
         }
 
-        /* NAVIGATION */
+        p {
+            color: var(--muted);
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            font-weight: normal;
+            line-height: 1.16;
+            margin: 12px 0 20px;
+        }
+
+        h3 {
+            line-height: 1.3;
+        }
+
+        section {
+            padding: 75px 0;
+            border-top: 1px solid var(--line);
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            font-size: 0.76rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .section-description {
+            max-width: 860px;
+            font-size: 1.05rem;
+        }
+
+
+        /* ================================
+           NAVIGATION
+        ================================= */
 
         header {
             position: sticky;
@@ -81,17 +126,18 @@
         }
 
         nav {
-            min-height: 74px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
+            min-height: 72px;
         }
 
         .brand {
             font-family: Georgia, serif;
             font-size: 1.5rem;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .brand span {
@@ -100,14 +146,14 @@
 
         .nav-links {
             display: flex;
-            gap: 18px;
             align-items: center;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
         .nav-links a {
+            font-size: 0.88rem;
             color: var(--muted);
-            font-size: 0.86rem;
         }
 
         .nav-links a:hover {
@@ -115,37 +161,39 @@
         }
 
         .theme-button {
-            background: var(--surface);
+            background: var(--panel);
             color: var(--text);
             border: 1px solid var(--line);
-            padding: 7px 14px;
             border-radius: 30px;
-            cursor: pointer;
+            padding: 7px 14px;
         }
 
-        /* HERO */
+
+        /* ================================
+           HERO SECTION
+        ================================= */
 
         .hero {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.25fr 0.75fr;
             align-items: center;
-            gap: 55px;
-            padding: 85px 0;
+            gap: 60px;
+            padding: 80px 0;
         }
 
         .eyebrow {
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 3px;
             font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
             font-weight: bold;
         }
 
         .hero h1 {
             font-family: Georgia, serif;
-            font-size: clamp(3.1rem, 6vw, 5.8rem);
+            font-size: clamp(3.1rem, 6vw, 6rem);
             font-weight: normal;
-            line-height: 1.07;
+            line-height: 1.06;
             letter-spacing: -2px;
             margin: 18px 0;
         }
@@ -154,33 +202,36 @@
             color: var(--accent);
         }
 
-        p {
-            color: var(--muted);
+        .hero-description {
+            font-size: 1.15rem;
+            max-width: 720px;
         }
 
-        .hero p {
-            font-size: 1.1rem;
+        .hero-skills {
+            margin-top: 22px;
+            color: var(--gold);
+            font-size: 0.95rem;
         }
 
         .buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 28px;
+            margin-top: 26px;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 19px;
             background: var(--accent);
             color: var(--bg);
+            padding: 12px 20px;
             border-radius: 5px;
             font-weight: bold;
-            transition: transform 0.2s;
+            transition: transform 0.3s;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
         }
 
         .btn-outline {
@@ -189,273 +240,345 @@
             color: var(--text);
         }
 
-        /* PROFILE PHOTO */
 
-        .portrait-frame {
-            border: 1px solid var(--line);
-            background: var(--surface);
-            border-radius: 180px 180px 8px 8px;
-            padding: 12px 12px 0;
-        }
+        /* ================================
+           PROFILE PICTURE
+        ================================= */
 
         .portrait {
             width: 100%;
             height: 470px;
             object-fit: cover;
-            object-position: center 23%;
-            border-radius: 170px 170px 4px 4px;
-            display: block;
+            object-position: center 24%;
+            border-radius: 170px 170px 7px 7px;
+            border: 12px solid var(--panel);
         }
 
-        /* SECTIONS */
 
-        section {
-            padding: 78px 0;
-            border-top: 1px solid var(--line);
-            scroll-margin-top: 76px;
+        /* ================================
+           VALUE PROPOSITION
+        ================================= */
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
         }
 
-        .section-label {
+        .value-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 25px;
+        }
+
+        .value-card h3 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .value-card p {
+            margin-bottom: 0;
+        }
+
+
+        /* ================================
+           PROJECT FILTERS
+        ================================= */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 28px 0;
+        }
+
+        .filter-btn {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 9px 17px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+
+        /* ================================
+           PROJECT CASE STUDIES
+        ================================= */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .project-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .project-number {
+            color: var(--gold);
+            font-size: 0.76rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            letter-spacing: 3px;
+        }
+
+        .project-card h3 {
+            font-family: Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .project-card dl {
+            margin: 0;
+        }
+
+        .project-card dt {
             color: var(--accent);
             font-size: 0.8rem;
             font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 14px;
         }
 
-        .section-title {
-            font-family: Georgia, serif;
-            font-size: clamp(2.1rem, 4vw, 3.2rem);
-            font-weight: normal;
-            line-height: 1.17;
-            margin: 12px 0 25px;
+        .project-card dd {
+            margin: 4px 0 0;
+            color: var(--muted);
         }
 
-        .section-description {
-            max-width: 830px;
-            font-size: 1.05rem;
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 15px;
         }
 
-        /* CAREER TIMELINE */
+        .tag {
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 4px 11px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .project-note {
+            font-size: 0.85rem;
+            margin-top: 25px;
+        }
+
+
+        /* ================================
+           CAREER TIMELINE
+        ================================= */
 
         .timeline {
             border-left: 2px solid var(--line);
-            margin: 35px 0 0 12px;
+            margin-left: 9px;
         }
 
         .timeline-item {
-            display: grid;
-            grid-template-columns: 190px minmax(0, 1fr);
-            gap: 26px;
-            padding: 0 0 36px 26px;
             position: relative;
+            margin: 0 0 20px 25px;
+            padding: 25px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 9px;
         }
 
         .timeline-item::before {
             content: "";
             position: absolute;
-            left: -9px;
-            top: 7px;
-            width: 14px;
-            height: 14px;
+            left: -34px;
+            top: 23px;
             background: var(--accent);
-            border: 2px solid var(--bg);
             border-radius: 50%;
+            width: 15px;
+            height: 15px;
         }
 
         .timeline-date {
             color: var(--gold);
             font-size: 0.9rem;
             font-weight: bold;
-            padding-top: 4px;
         }
 
-        .timeline-content {
-            padding: 23px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-        }
-
-        .timeline-content h3 {
+        .timeline-item h3 {
             font-family: Georgia, serif;
             font-size: 1.5rem;
             font-weight: normal;
-            margin: 7px 0 0;
+            margin: 8px 0;
         }
 
-        .timeline-content h4 {
+        .timeline-item h4 {
             color: var(--accent);
-            margin: 2px 0 15px;
+            margin: 0;
         }
 
-        details {
-            margin-top: 12px;
+        .timeline-item li {
+            color: var(--muted);
+            margin: 8px 0;
         }
 
-        summary {
+
+        /* ================================
+           EDUCATION AND SKILLS
+        ================================= */
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .education-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 25px;
+        }
+
+        .education-card h3 {
+            margin-top: 0;
+        }
+
+
+        /* ================================
+           CERTIFICATIONS
+        ================================= */
+
+        .certifications {
+            columns: 2;
+            column-gap: 25px;
+        }
+
+        .certifications details {
+            break-inside: avoid;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 7px;
+        }
+
+        .certifications summary {
             cursor: pointer;
             color: var(--accent);
             font-weight: bold;
         }
 
-        li {
-            margin: 9px 0;
+        .certifications li {
             color: var(--muted);
+            margin: 7px 0;
         }
 
-        ul {
-            padding-left: 20px;
-        }
 
-        /* CARDS */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .card {
-            padding: 25px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card h3 {
-            font-family: Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: normal;
-            margin: 12px 0 8px;
-        }
-
-        .card p {
-            margin: 0;
-        }
-
-        .skill-card h3 {
-            color: var(--accent);
-            font-family: "Segoe UI", Arial, sans-serif;
-            font-size: 1rem;
-            font-weight: bold;
-        }
-
-        /* CERTIFICATIONS */
-
-        .cert-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 20px 25px;
-            margin-top: 12px;
-        }
-
-        .cert-card summary {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .cert-card summary span {
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: normal;
-        }
-
-        /* RESUME DOWNLOAD */
+        /* ================================
+           RESUME DOWNLOAD
+        ================================= */
 
         .resume-panel {
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 25px;
+            gap: 20px;
             flex-wrap: wrap;
-            background: var(--surface2);
-            border: 1px solid var(--line);
-            padding: 30px;
-            border-radius: 10px;
         }
 
         .resume-panel h3 {
             font-family: Georgia, serif;
-            font-size: 1.65rem;
+            font-size: 1.6rem;
             font-weight: normal;
             margin: 0;
         }
 
-        .resume-panel p {
-            margin: 8px 0 0;
-        }
 
-        /* CONTACT */
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact .buttons {
-            justify-content: center;
-        }
-
-        /* FOOTER */
+        /* ================================
+           FOOTER
+        ================================= */
 
         footer {
-            border-top: 1px solid var(--line);
             padding: 25px 0;
             color: var(--muted);
-            font-size: 0.85rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.9rem;
         }
 
-        /* ANIMATIONS */
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s, transform 0.7s;
-        }
+        /* ================================
+           RESPONSIVE DESIGN
+        ================================= */
 
-        .reveal.visible {
-            opacity: 1;
-            transform: none;
-        }
+        @media (max-width: 850px) {
 
-        /* MOBILE */
-
-        @media (max-width: 800px) {
             .hero {
                 grid-template-columns: 1fr;
-                padding: 60px 0;
             }
 
-            .portrait-frame {
-                max-width: 420px;
-                width: 90%;
+            .portrait {
+                max-width: 410px;
+                display: block;
                 margin: auto;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
             }
 
             .nav-links a {
                 display: none;
             }
 
+            .nav-links a[href="#projects"],
             .nav-links a[href="#resume"] {
                 display: inline;
             }
 
-            .timeline-item {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
         }
 
-        @media (max-width: 560px) {
-            .grid {
+        @media (max-width: 600px) {
+
+            .project-grid,
+            .education-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .certifications {
+                columns: 1;
+            }
+
+            .hero {
+                padding: 55px 0;
             }
 
             .portrait {
@@ -463,16 +586,9 @@
             }
 
             section {
-                padding: 58px 0;
+                padding: 55px 0;
             }
 
-            .timeline-item {
-                padding-left: 18px;
-            }
-
-            .cert-card summary {
-                display: block;
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -480,1001 +596,10 @@
                 scroll-behavior: auto;
             }
 
-            .reveal {
-                opacity: 1;
-                transform: none;
+            .btn,
+            .project-card {
                 transition: none;
             }
         }
-    </style>
-</head>
 
-<body>
-
-    <!-- NAVIGATION -->
-
-    <header>
-        <nav class="container">
-
-            <a href="#home" class="brand">
-                Deep Patel<span>.</span>
-            </a>
-
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#timeline">Timeline</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#education">Education</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#resume">Resume</a>
-
-                <button
-                    class="theme-button"
-                    id="themeToggle"
-                    type="button"
-                    aria-label="Toggle light and dark mode">
-                    ☼
-                </button>
-            </div>
-
-        </nav>
-    </header>
-
-
-    <main>
-
-        <!-- HOME -->
-
-        <div class="container hero" id="home">
-
-            <div>
-
-                <div class="eyebrow">
-                    Banking Analytics · Risk Reporting · Data Science
-                </div>
-
-                <h1>
-                    Clarity from<br>
-                    <span>complexity.</span>
-                </h1>
-
-                <p>
-                    I'm Deep Patel, a Business Insights Analyst
-                    bringing together banking, business intelligence,
-                    data engineering, and automation to make
-                    complex information actionable.
-                </p>
-
-                <div class="buttons">
-
-                    <a
-                        href="Deep_Patel_Resume.pdf"
-                        download="Deep_Patel_Resume.pdf"
-                        class="btn">
-                        ↓ Download Resume
-                    </a>
-
-                    <a href="#timeline" class="btn btn-outline">
-                        Explore Career Timeline
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROFESSIONAL PHOTO -->
-
-            <div class="portrait-frame">
-
-                <img
-                    src="headshot.jpg"
-                    alt="Professional portrait of Deep Patel"
-                    class="portrait">
-
-            </div>
-
-        </div>
-
-
-        <!-- ABOUT -->
-
-        <section id="about">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    01 / Professional Profile
-                </div>
-
-                <h2 class="section-title">
-                    Experience with purpose.
-                </h2>
-
-                <p class="section-description">
-                    Business Insights Analyst with 6+ years of
-                    experience delivering analytics, reporting
-                    automation, and operational insights across
-                    banking, technology, and industrial environments.
-                </p>
-
-                <p class="section-description">
-                    Skilled in SQL, Tableau, Power BI, Alteryx,
-                    Python, and Power Automate, with hands-on
-                    experience building AML monitoring dashboards,
-                    reconciling enterprise data, developing
-                    compliance reporting, and translating business
-                    requirements into scalable analytical solutions.
-                </p>
-
-                <p class="section-description">
-                    Strong background in data quality, stakeholder
-                    communication, process improvement, and
-                    executive reporting.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- CAREER TIMELINE -->
-
-        <section id="timeline">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    02 / Professional Journey
-                </div>
-
-                <h2 class="section-title">
-                    Career Timeline
-                </h2>
-
-                <p class="section-description">
-                    Explore my professional experience across
-                    banking, business intelligence, data analytics,
-                    and technology.
-                </p>
-
-                <div class="timeline">
-
-                    <!-- CITIZENS -->
-
-                    <article class="timeline-item">
-
-                        <div class="timeline-date">
-                            Nov 2025 – Present
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                Business Insights Analyst, Officer
-                            </h3>
-
-                            <h4>
-                                Citizens Financial Group
-                            </h4>
-
-                            <p>
-                                Banking analytics, AML reporting,
-                                operational insights, data quality,
-                                and business intelligence.
-                            </p>
-
-                            <details>
-
-                                <summary>
-                                    View Responsibilities
-                                </summary>
-
-                                <ul>
-                                    <li>
-                                        Designed and developed Tableau
-                                        dashboards for AML monitoring,
-                                        providing branch- and colleague-level
-                                        visibility into transaction activity
-                                        and operational exceptions.
-                                    </li>
-
-                                    <li>
-                                        Developed executive and management
-                                        reporting to identify outliers,
-                                        repeat activity, and control
-                                        exceptions.
-                                    </li>
-
-                                    <li>
-                                        Created Pending Queue lifecycle
-                                        reporting to distinguish unresolved
-                                        transactions from subsequently
-                                        corrected records.
-                                    </li>
-
-                                    <li>
-                                        Supported data reconciliation,
-                                        reporting validation, and
-                                        operational analytics.
-                                    </li>
-
-                                    <li>
-                                        Developed reporting solutions
-                                        using SQL, Tableau, and
-                                        enterprise data sources.
-                                    </li>
-                                </ul>
-
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- SANTOPSEAL -->
-
-                    <article class="timeline-item">
-
-                        <div class="timeline-date">
-                            Aug 2025 – Oct 2025
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                Analytics & Business Reporting
-                            </h3>
-
-                            <h4>
-                                Santopseal Corporation
-                            </h4>
-
-                            <p>
-                                Industrial business analytics,
-                                operational reporting, and
-                                data-driven process improvement.
-                            </p>
-
-                            <details>
-
-                                <summary>
-                                    View Focus Areas
-                                </summary>
-
-                                <ul>
-                                    <li>
-                                        Business and operational
-                                        data analysis.
-                                    </li>
-
-                                    <li>
-                                        Reporting and process improvement.
-                                    </li>
-
-                                    <li>
-                                        Data quality and business insights.
-                                    </li>
-                                </ul>
-
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CAMANSE -->
-
-                    <article class="timeline-item">
-
-                        <div class="timeline-date">
-                            Jan 2025 – May 2025
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                Data Analytics & Technology
-                            </h3>
-
-                            <h4>
-                                Camanse Inc.
-                            </h4>
-
-                            <p>
-                                Data analysis, business reporting,
-                                and technology-focused analytical work.
-                            </p>
-
-                            <details>
-
-                                <summary>
-                                    View Focus Areas
-                                </summary>
-
-                                <ul>
-                                    <li>
-                                        Data analysis and reporting.
-                                    </li>
-
-                                    <li>
-                                        Business intelligence.
-                                    </li>
-
-                                    <li>
-                                        Technology and analytical solutions.
-                                    </li>
-                                </ul>
-
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- ORION -->
-
-                    <article class="timeline-item">
-
-                        <div class="timeline-date">
-                            May 2021 – Dec 2023
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                Technology & Data Analytics
-                            </h3>
-
-                            <h4>
-                                Orion Technolab
-                            </h4>
-
-                            <p>
-                                Technology, data analytics,
-                                business applications, and
-                                reporting solutions.
-                            </p>
-
-                            <details>
-
-                                <summary>
-                                    View Focus Areas
-                                </summary>
-
-                                <ul>
-                                    <li>
-                                        Technology and business applications.
-                                    </li>
-
-                                    <li>
-                                        Data reporting and analysis.
-                                    </li>
-
-                                    <li>
-                                        Analytical problem-solving.
-                                    </li>
-                                </ul>
-
-                            </details>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-
-        <section id="projects">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    03 / Selected Projects
-                </div>
-
-                <h2 class="section-title">
-                    Turning data into decisions.
-                </h2>
-
-                <p class="section-description">
-                    Representative analytical initiatives and
-                    project areas from my professional experience.
-                </p>
-
-                <div class="grid">
-
-                    <article class="card">
-
-                        <h3>
-                            AML Microreporting Analytics
-                        </h3>
-
-                        <p>
-                            Transaction monitoring and reporting
-                            focused on identifying unusual patterns,
-                            operational exceptions, and opportunities
-                            for further review.
-                        </p>
-
-                    </article>
-
-
-                    <article class="card">
-
-                        <h3>
-                            VISTA Account Opening Analysis
-                        </h3>
-
-                        <p>
-                            Analysis of account-opening journeys
-                            across branch, digital, virtual,
-                            phone, and mobile channels.
-                        </p>
-
-                    </article>
-
-
-                    <article class="card">
-
-                        <h3>
-                            AML Pending Queue Analytics
-                        </h3>
-
-                        <p>
-                            Reporting on transaction correction
-                            status, outstanding items, aging
-                            categories, and recurring exceptions.
-                        </p>
-
-                    </article>
-
-
-                    <article class="card">
-
-                        <h3>
-                            Compliance Workflow Automation
-                        </h3>
-
-                        <p>
-                            Designing concepts for Microsoft Forms,
-                            Power Automate, and centralized reporting
-                            to streamline compliance questionnaires.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-
-        <section id="skills">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    04 / Technical Expertise
-                </div>
-
-                <h2 class="section-title">
-                    My Analytical Toolkit
-                </h2>
-
-                <div class="grid">
-
-                    <div class="card skill-card">
-
-                        <h3>Analytics & Business Intelligence</h3>
-
-                        <p>
-                            SQL · Tableau · Power BI · DAX · Python ·
-                            Alteryx · Excel · Crystal Reports
-                        </p>
-
-                    </div>
-
-
-                    <div class="card skill-card">
-
-                        <h3>Data Engineering & Automation</h3>
-
-                        <p>
-                            ETL Design · Data Validation ·
-                            Data Reconciliation · Azure Data Factory ·
-                            Power Automate · Data Lake · DBeaver
-                        </p>
-
-                    </div>
-
-
-                    <div class="card skill-card">
-
-                        <h3>Business Analysis</h3>
-
-                        <p>
-                            Requirements Gathering · KPI Development ·
-                            Root Cause Analysis · Process Mapping ·
-                            Agile · Waterfall · SDLC · Jira
-                        </p>
-
-                    </div>
-
-
-                    <div class="card skill-card">
-
-                        <h3>Banking & Risk Analytics</h3>
-
-                        <p>
-                            AML Monitoring · Compliance Reporting ·
-                            Control Testing · Exception Analysis ·
-                            Branch Performance · Executive Reporting
-                        </p>
-
-                    </div>
-
-
-                    <div class="card skill-card">
-
-                        <h3>Platforms & Technologies</h3>
-
-                        <p>
-                            SharePoint · Azure · AWS · Microsoft Forms ·
-                            Dynamics 365 Business Central · Fleetio ·
-                            TRUX · acho.io
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- EDUCATION -->
-
-        <section id="education">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    05 / Education
-                </div>
-
-                <h2 class="section-title">
-                    Academic Foundation
-                </h2>
-
-                <div class="grid">
-
-                    <div class="card">
-
-                        <h3>
-                            Master of Science in Data Science
-                        </h3>
-
-                        <p>
-                            Kent State University<br>
-                            Kent, Ohio<br>
-                            Graduated: May 2025<br>
-                            GPA: 3.81 / 4.0
-                        </p>
-
-                    </div>
-
-
-                    <div class="card">
-
-                        <h3>
-                            Bachelor of Technology in
-                            Information Technology
-                        </h3>
-
-                        <p>
-                            Charotar University of Science
-                            and Technology<br>
-                            Anand, India<br>
-                            Graduated: May 2023<br>
-                            GPA: 3.5 / 4.0
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CERTIFICATIONS -->
-
-        <section id="certifications">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    06 / Certifications
-                </div>
-
-                <h2 class="section-title">
-                    Professional Credentials
-                </h2>
-
-                <p class="section-description">
-                    Explore my professional certifications,
-                    micro-credentials, and completed learning
-                    programs.
-                </p>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Microsoft Certifications
-                        <span>2 Credentials</span>
-                    </summary>
-
-                    <ul>
-                        <li>
-                            Microsoft Power BI Data Analyst
-                            Associate (PL-300)
-                        </li>
-                        <li>
-                            Microsoft Certified:
-                            Azure Fundamentals (AZ-900)
-                        </li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Alteryx Credentials
-                        <span>5 Credentials</span>
-                    </summary>
-
-                    <ul>
-                        <li>Alteryx Foundational Micro-Credential</li>
-                        <li>Alteryx Auto Insights Micro-Credential</li>
-                        <li>Introduction to Alteryx</li>
-                        <li>Data Preparation in Alteryx</li>
-                        <li>Data Transformation in Alteryx</li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        SQL & Database Development
-                        <span>4 Courses</span>
-                    </summary>
-
-                    <ul>
-                        <li>Introduction to SQL</li>
-                        <li>Intermediate SQL</li>
-                        <li>Introduction to Relational Databases in SQL</li>
-                        <li>Joining Data in SQL</li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Tableau & Data Visualization
-                        <span>5 Courses</span>
-                    </summary>
-
-                    <ul>
-                        <li>Introduction to Tableau</li>
-                        <li>Analyzing Data in Tableau</li>
-                        <li>Connecting Data in Tableau</li>
-                        <li>Creating Dashboards in Tableau</li>
-                        <li>
-                            Case Study: Analyzing Customer
-                            Churn in Tableau
-                        </li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Data Analytics & Machine Learning
-                        <span>4 Credentials</span>
-                    </summary>
-
-                    <ul>
-                        <li>Introduction to Data Literacy</li>
-                        <li>Understanding Data Science</li>
-                        <li>Communicating Data Insights</li>
-                        <li>
-                            Machine Learning Fundamentals
-                            Micro-Credential
-                        </li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Generative Artificial Intelligence
-                        <span>3 Courses</span>
-                    </summary>
-
-                    <ul>
-                        <li>
-                            Generative Artificial Intelligence
-                            (AI) Learning Journey (Activate)
-                        </li>
-                        <li>
-                            Harnessing the Disruption
-                            of Generative AI
-                        </li>
-                        <li>
-                            Generative AI and Its Impact
-                            to Everyday Business
-                        </li>
-                    </ul>
-
-                </details>
-
-
-                <details class="cert-card">
-
-                    <summary>
-                        Banking, Risk & Compliance
-                        <span>6 Courses</span>
-                    </summary>
-
-                    <ul>
-                        <li>AML Essentials</li>
-                        <li>Fraud and Identity Theft Awareness</li>
-                        <li>Cybersecurity</li>
-                        <li>Records Management Policy</li>
-                        <li>Business Conduct and Ethics</li>
-                        <li>Health Safety and Environment</li>
-                    </ul>
-
-                </details>
-
-            </div>
-
-        </section>
-
-
-        <!-- RESUME DOWNLOAD -->
-
-        <section id="resume">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    07 / Download Resume
-                </div>
-
-                <h2 class="section-title">
-                    Explore My Complete Resume
-                </h2>
-
-                <div class="resume-panel">
-
-                    <div>
-
-                        <h3>
-                            Deep Patel | Professional Resume
-                        </h3>
-
-                        <p>
-                            Complete PDF resume featuring
-                            professional experience, education,
-                            technical skills, projects,
-                            and certifications.
-                        </p>
-
-                    </div>
-
-                    <div class="buttons">
-
-                        <a
-                            href="Deep_Patel_Resume.pdf"
-                            download="Deep_Patel_Resume.pdf"
-                            class="btn">
-                            ↓ Download PDF
-                        </a>
-
-                        <a
-                            href="Deep_Patel_Resume.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn-outline">
-                            View Resume ↗
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-
-        <section id="contact" class="contact">
-
-            <div class="container reveal">
-
-                <div class="section-label">
-                    08 / Connect
-                </div>
-
-                <h2 class="section-title">
-                    Let's Turn Questions Into Insights.
-                </h2>
-
-                <p>
-                    Connect with me to discuss banking analytics,
-                    data science, business intelligence,
-                    financial technology, and professional opportunities.
-                </p>
-
-                <div class="buttons">
-
-                    <!-- REPLACE WITH YOUR ACTUAL LINKEDIN URL -->
-
-                    <a
-                        href="https://www.linkedin.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn">
-                        Connect on LinkedIn ↗
-                    </a>
-
-
-                    <!-- REPLACE WITH YOUR ACTUAL GITHUB URL -->
-
-                    <a
-                        href="https://github.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-outline">
-                        View GitHub ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <div class="container">
-
-            © <span id="year"></span>
-            Deep Patel. All Rights Reserved.
-
-        </div>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        // AUTOMATIC COPYRIGHT YEAR
-
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-
-
-        // LIGHT AND DARK MODE
-
-        const themeButton =
-            document.getElementById("themeToggle");
-
-        themeButton.addEventListener("click", function () {
-
-            document.body.classList.toggle("light");
-
-            if (document.body.classList.contains("light")) {
-
-                themeButton.textContent = "☾";
-
-            } else {
-
-                themeButton.textContent = "☼";
-
-            }
-
-        });
-
-
-        // SCROLL ANIMATIONS
-
-        const revealElements =
-            document.querySelectorAll(".reveal");
-
-
-        if ("IntersectionObserver" in window) {
-
-            const observer = new IntersectionObserver(
-                function (entries) {
-
-                    entries.forEach(function (entry) {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add(
-                                "visible"
-                            );
-
-                            observer.unobserve(
-                                entry.target
-                            );
-
-                        }
-
-                    });
-
-                },
-                {
-                    threshold: 0.05
-                }
-            );
-
-
-            revealElements.forEach(function (element) {
-
-                observer.observe(element);
-
-            });
-
-        } else {
-
-            revealElements.forEach(function (element) {
-
-                element.classList.add("visible");
-
-            });
-
-        }
-
-    </script>
-
-</body>
-</html>
+    
